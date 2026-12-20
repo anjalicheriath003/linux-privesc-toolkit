@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+privesc_report.*
+scan_output.txt
