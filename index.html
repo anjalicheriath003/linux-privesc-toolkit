@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privilege Escalation Audit Report</title>
+<style>
+ body{font-family:system-ui,sans-serif;margin:0;background:#f4f5f7;color:#1a1a1a}
+ header{background:#1f2937;color:#fff;padding:24px 32px}
+ header h1{margin:0 0 4px;font-size:22px} header p{margin:0;opacity:.8;font-size:13px}
+ .wrap{max-width:900px;margin:0 auto;padding:24px 32px}
+ .sys{background:#fff;border-radius:8px;padding:16px 20px;margin-bottom:20px;white-space:pre-wrap;font-family:monospace;font-size:13px}
+ .pill{color:#fff;padding:5px 12px;border-radius:20px;font-size:13px;margin-right:6px;display:inline-block;margin-bottom:6px}
+ .risk{font-size:15px;margin:14px 0 24px}
+ .card{background:#fff;border-radius:8px;padding:14px 18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+ .card h3{margin:6px 0;font-size:16px}
+ .badge{color:#fff;font-size:11px;font-weight:bold;padding:3px 8px;border-radius:4px;display:inline-block}
+ .cat{color:#6c757d;font-size:12px;margin-left:8px} .detail{font-family:monospace;font-size:13px}
+ .note{color:#6c757d;font-size:12px;margin-top:30px;border-top:1px solid #ddd;padding-top:12px}
+</style></head><body>
+<header><h1>Linux Privilege Escalation Audit Report</h1>
+<p>Detection-only toolkit &middot; by Anjali Jyothikumar</p></header>
+<div class="wrap">
+<h2>System Information</h2><div class="sys">User          : kali (uid=1000) — unprivileged user
+Groups        : adm, dialout, cdrom, floppy, sudo, audio, dip, video, plugdev, users, netdev, scanner, bluetooth, lpadmin, wireshark, kaboxer, vboxsf, kali
+Hostname      : kali
+OS            : Kali GNU/Linux Rolling
+Kernel        : 6.16.8+kali-amd64
+Architecture  : x86_64</div>
+<h2>Summary</h2><div><span class="pill" style="background:#b00020">CRITICAL: 0</span><span class="pill" style="background:#e8590c">HIGH: 1</span><span class="pill" style="background:#f0ad4e">MEDIUM: 24</span><span class="pill" style="background:#17a2b8">LOW: 0</span><span class="pill" style="background:#6c757d">INFO: 20</span></div><p class="risk"><b>Overall risk:</b> HIGH</p>
+<h2>Findings</h2><div class="card" style="border-left:6px solid #e8590c">
+      <span class="badge" style="background:#e8590c">HIGH</span><span class="cat">Services &amp; Sudo</span>
+      <h3>Writable systemd unit file: /etc/systemd/system/iodined.service</h3>
+      <p class="detail"><b>Detail:</b> /etc/systemd/system/iodined.service</p>
+      <p><b>Why it matters:</b> You can edit the service definition; if it runs as root, you can execute code as root.</p>
+      <p><b>Mitigation:</b> sudo chown root:root /etc/systemd/system/iodined.service &amp;&amp; sudo chmod 644 /etc/systemd/system/iodined.service</p>
+    </div><div class="card" style="border-left:6px solid #f0ad4e">
+      <span class="badge" style="background:#f0ad4e">MEDIUM</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Non-standard SUID/SGID binary: /usr/lib/xorg/Xorg.wrap</h3>
+      <p class="detail"><b>Detail:</b> /usr/lib/xorg/Xorg.wrap</p>
+      <p><b>Why it matters:</b> Not a common system binary. Review why it is SUID/SGID and whether it can run attacker input.</p>
+      <p><b>Mitigation:</b> Verify the owning package; remove the bit if unneeded: chmod u-s /usr/lib/xorg/Xorg.wrap</p>
+    </div><div class="card" style="border-left:6px solid #f0ad4e">
+      <span class="badge" style="background:#f0ad4e">MEDIUM</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Non-standard SUID/SGID binary: /usr/bin/kismet_cap_rz_killerbee</h3>
+      <p class="detail"><b>Detail:</b> /usr/bin/kismet_cap_rz_killerbee</p>
+      <p><b>Why it matters:</b> Not a common system binary. Review why it is SUID/SGID and whether it can run attacker input.</p>
+      <p><b>Mitigation:</b> Verify the owning package; remove the bit if unneeded: chmod u-s /usr/bin/kismet_cap_rz_killerbee</p>
+    </div><div class="card" style="border-left:6px solid #f0ad4e">
+      <span class="badge" style="background:#f0ad4e">MEDIUM</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Non-standard SUID/SGID binary: /usr/bin/kismet_cap_ti_cc_2540</h3>
+      <p class="detail"><b>Detail:</b> /usr/bin/kismet_cap_ti_cc_2540</p>
+      <p><b>Why it matters:</b> Not a common system binary. Review why it is SUID/SGID and whether it can run attacker input.</p>
+      <p><b>Mitigation:</b> Verify the owning package; remove the bit if unneeded: chmod u-s /usr/bin/kismet_cap_ti_cc_2540</p>
+    </div><div class="card" style="border-left:6px solid #f0ad4e">
+      <span class="badge" style="background:#f0ad4e">MEDIUM</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Non-standard SUID/SGID binary: /usr/bin/chage</h3>
+      <p class="detail"><b>Detail:</b> /usr/bin/chage</p>
+      <p><b>Why it matters:</b> Not a common system binary. Review why it is SUID/SGID and whether it can run attacker input.</p>
+      <p><b>Mitigation:</b> Verify the owning package; remove the bit if unneeded: chmod u-s /usr/bin/chage</p>
+    </div><div class="card" style="border-left:6px solid #f0ad4e">
+      <span class="badge" style="background:#f0ad4e">MEDIUM</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Non-standard SUID/SGID binary: /usr/bin/kismet_cap_ti_cc_2531</h3>
+      <p class="detail"><b>Detail:</b> /usr/bin/kismet_cap_ti_cc_2531</p>
+      <p><b>Why it matters:</b> Not a common system binary. Review why it is SUID/SGID and whether it can run attacker input.</p>
+      <p><b>Mitigation:</b> Verify the owning package; remove the bit if unneeded: chmod u-s /usr/bin/kismet_cap_ti_cc_2531</p>
+    </div><div class="card" style="border-left:6px solid #f0ad4e">
+      <span class="badge" style="background:#f0ad4e">MEDIUM</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Non-standard SUID/SGID binary: /usr/bin/expiry</h3>
+      <p class="detail"><b>Detail:</b> /usr/bin/expiry</p>
+      <p><b>Why it matters:</b> Not a common system binary. Review why it is SUID/SGID and whether it can run attacker input.</p>
+      <p><b>Mitigation:</b> Verify the owning package; remove the bit if unneeded: chmod u-s /usr/bin/expiry</p>
+    </div><div class="card" style="border-left:6px solid #f0ad4e">
+      <span class="badge" style="background:#f0ad4e">MEDIUM</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Non-standard SUID/SGID binary: /usr/bin/ntfs-3g</h3>
+      <p class="detail"><b>Detail:</b> /usr/bin/ntfs-3g</p>
+      <p><b>Why it matters:</b> Not a common system binary. Review why it is SUID/SGID and whether it can run attacker input.</p>
+      <p><b>Mitigation:</b> Verify the owning package; remove the bit if unneeded: chmod u-s /usr/bin/ntfs-3g</p>
+    </div><div class="card" style="border-left:6px solid #f0ad4e">
+      <span class="badge" style="background:#f0ad4e">MEDIUM</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Non-standard SUID/SGID binary: /usr/bin/kismet_cap_nrf_mousejack</h3>
+      <p class="detail"><b>Detail:</b> /usr/bin/kismet_cap_nrf_mousejack</p>
+      <p><b>Why it matters:</b> Not a common system binary. Review why it is SUID/SGID and whether it can run attacker input.</p>
+      <p><b>Mitigation:</b> Verify the owning package; remove the bit if unneeded: chmod u-s /usr/bin/kismet_cap_nrf_mousejack</p>
+    </div><div class="card" style="border-left:6px solid #f0ad4e">
+      <span class="badge" style="background:#f0ad4e">MEDIUM</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Non-standard SUID/SGID binary: /usr/bin/kismet_cap_linux_bluetooth</h3>
+      <p class="detail"><b>Detail:</b> /usr/bin/kismet_cap_linux_bluetooth</p>
+      <p><b>Why it matters:</b> Not a common system binary. Review why it is SUID/SGID and whether it can run attacker input.</p>
+      <p><b>Mitigation:</b> Verify the owning package; remove the bit if unneeded: chmod u-s /usr/bin/kismet_cap_linux_bluetooth</p>
+    </div><div class="card" style="border-left:6px solid #f0ad4e">
+      <span class="badge" style="background:#f0ad4e">MEDIUM</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Non-standard SUID/SGID binary: /usr/bin/kismet_cap_linux_wifi</h3>
+      <p class="detail"><b>Detail:</b> /usr/bin/kismet_cap_linux_wifi</p>
+      <p><b>Why it matters:</b> Not a common system binary. Review why it is SUID/SGID and whether it can run attacker input.</p>
+      <p><b>Mitigation:</b> Verify the owning package; remove the bit if unneeded: chmod u-s /usr/bin/kismet_cap_linux_wifi</p>
+    </div><div class="card" style="border-left:6px solid #f0ad4e">
+      <span class="badge" style="background:#f0ad4e">MEDIUM</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Non-standard SUID/SGID binary: /usr/bin/kismet_cap_nxp_kw41z</h3>
+      <p class="detail"><b>Detail:</b> /usr/bin/kismet_cap_nxp_kw41z</p>
+      <p><b>Why it matters:</b> Not a common system binary. Review why it is SUID/SGID and whether it can run attacker input.</p>
+      <p><b>Mitigation:</b> Verify the owning package; remove the bit if unneeded: chmod u-s /usr/bin/kismet_cap_nxp_kw41z</p>
+    </div><div class="card" style="border-left:6px solid #f0ad4e">
+      <span class="badge" style="background:#f0ad4e">MEDIUM</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Non-standard SUID/SGID binary: /usr/bin/kismet_cap_nrf_52840</h3>
+      <p class="detail"><b>Detail:</b> /usr/bin/kismet_cap_nrf_52840</p>
+      <p><b>Why it matters:</b> Not a common system binary. Review why it is SUID/SGID and whether it can run attacker input.</p>
+      <p><b>Mitigation:</b> Verify the owning package; remove the bit if unneeded: chmod u-s /usr/bin/kismet_cap_nrf_52840</p>
+    </div><div class="card" style="border-left:6px solid #f0ad4e">
+      <span class="badge" style="background:#f0ad4e">MEDIUM</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Non-standard SUID/SGID binary: /usr/bin/kismet_cap_nrf_51822</h3>
+      <p class="detail"><b>Detail:</b> /usr/bin/kismet_cap_nrf_51822</p>
+      <p><b>Why it matters:</b> Not a common system binary. Review why it is SUID/SGID and whether it can run attacker input.</p>
+      <p><b>Mitigation:</b> Verify the owning package; remove the bit if unneeded: chmod u-s /usr/bin/kismet_cap_nrf_51822</p>
+    </div><div class="card" style="border-left:6px solid #f0ad4e">
+      <span class="badge" style="background:#f0ad4e">MEDIUM</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Non-standard SUID/SGID binary: /usr/bin/dotlockfile</h3>
+      <p class="detail"><b>Detail:</b> /usr/bin/dotlockfile</p>
+      <p><b>Why it matters:</b> Not a common system binary. Review why it is SUID/SGID and whether it can run attacker input.</p>
+      <p><b>Mitigation:</b> Verify the owning package; remove the bit if unneeded: chmod u-s /usr/bin/dotlockfile</p>
+    </div><div class="card" style="border-left:6px solid #f0ad4e">
+      <span class="badge" style="background:#f0ad4e">MEDIUM</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Non-standard SUID/SGID binary: /usr/bin/kismet_cap_hak5_wifi_coconut</h3>
+      <p class="detail"><b>Detail:</b> /usr/bin/kismet_cap_hak5_wifi_coconut</p>
+      <p><b>Why it matters:</b> Not a common system binary. Review why it is SUID/SGID and whether it can run attacker input.</p>
+      <p><b>Mitigation:</b> Verify the owning package; remove the bit if unneeded: chmod u-s /usr/bin/kismet_cap_hak5_wifi_coconut</p>
+    </div><div class="card" style="border-left:6px solid #f0ad4e">
+      <span class="badge" style="background:#f0ad4e">MEDIUM</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Non-standard SUID/SGID binary: /usr/bin/ssh-agent</h3>
+      <p class="detail"><b>Detail:</b> /usr/bin/ssh-agent</p>
+      <p><b>Why it matters:</b> Not a common system binary. Review why it is SUID/SGID and whether it can run attacker input.</p>
+      <p><b>Mitigation:</b> Verify the owning package; remove the bit if unneeded: chmod u-s /usr/bin/ssh-agent</p>
+    </div><div class="card" style="border-left:6px solid #f0ad4e">
+      <span class="badge" style="background:#f0ad4e">MEDIUM</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Non-standard SUID/SGID binary: /usr/bin/rsh-redone-rsh</h3>
+      <p class="detail"><b>Detail:</b> /usr/bin/rsh-redone-rsh</p>
+      <p><b>Why it matters:</b> Not a common system binary. Review why it is SUID/SGID and whether it can run attacker input.</p>
+      <p><b>Mitigation:</b> Verify the owning package; remove the bit if unneeded: chmod u-s /usr/bin/rsh-redone-rsh</p>
+    </div><div class="card" style="border-left:6px solid #f0ad4e">
+      <span class="badge" style="background:#f0ad4e">MEDIUM</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Non-standard SUID/SGID binary: /usr/bin/plocate</h3>
+      <p class="detail"><b>Detail:</b> /usr/bin/plocate</p>
+      <p><b>Why it matters:</b> Not a common system binary. Review why it is SUID/SGID and whether it can run attacker input.</p>
+      <p><b>Mitigation:</b> Verify the owning package; remove the bit if unneeded: chmod u-s /usr/bin/plocate</p>
+    </div><div class="card" style="border-left:6px solid #f0ad4e">
+      <span class="badge" style="background:#f0ad4e">MEDIUM</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Non-standard SUID/SGID binary: /usr/bin/rsh-redone-rlogin</h3>
+      <p class="detail"><b>Detail:</b> /usr/bin/rsh-redone-rlogin</p>
+      <p><b>Why it matters:</b> Not a common system binary. Review why it is SUID/SGID and whether it can run attacker input.</p>
+      <p><b>Mitigation:</b> Verify the owning package; remove the bit if unneeded: chmod u-s /usr/bin/rsh-redone-rlogin</p>
+    </div><div class="card" style="border-left:6px solid #f0ad4e">
+      <span class="badge" style="background:#f0ad4e">MEDIUM</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Non-standard SUID/SGID binary: /usr/bin/crontab</h3>
+      <p class="detail"><b>Detail:</b> /usr/bin/crontab</p>
+      <p><b>Why it matters:</b> Not a common system binary. Review why it is SUID/SGID and whether it can run attacker input.</p>
+      <p><b>Mitigation:</b> Verify the owning package; remove the bit if unneeded: chmod u-s /usr/bin/crontab</p>
+    </div><div class="card" style="border-left:6px solid #f0ad4e">
+      <span class="badge" style="background:#f0ad4e">MEDIUM</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Non-standard SUID/SGID binary: /usr/bin/kismet_cap_ubertooth_one</h3>
+      <p class="detail"><b>Detail:</b> /usr/bin/kismet_cap_ubertooth_one</p>
+      <p><b>Why it matters:</b> Not a common system binary. Review why it is SUID/SGID and whether it can run attacker input.</p>
+      <p><b>Mitigation:</b> Verify the owning package; remove the bit if unneeded: chmod u-s /usr/bin/kismet_cap_ubertooth_one</p>
+    </div><div class="card" style="border-left:6px solid #f0ad4e">
+      <span class="badge" style="background:#f0ad4e">MEDIUM</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Non-standard SUID/SGID binary: /usr/sbin/pppd</h3>
+      <p class="detail"><b>Detail:</b> /usr/sbin/pppd</p>
+      <p><b>Why it matters:</b> Not a common system binary. Review why it is SUID/SGID and whether it can run attacker input.</p>
+      <p><b>Mitigation:</b> Verify the owning package; remove the bit if unneeded: chmod u-s /usr/sbin/pppd</p>
+    </div><div class="card" style="border-left:6px solid #f0ad4e">
+      <span class="badge" style="background:#f0ad4e">MEDIUM</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Non-standard SUID/SGID binary: /usr/sbin/mount.cifs</h3>
+      <p class="detail"><b>Detail:</b> /usr/sbin/mount.cifs</p>
+      <p><b>Why it matters:</b> Not a common system binary. Review why it is SUID/SGID and whether it can run attacker input.</p>
+      <p><b>Mitigation:</b> Verify the owning package; remove the bit if unneeded: chmod u-s /usr/sbin/mount.cifs</p>
+    </div><div class="card" style="border-left:6px solid #f0ad4e">
+      <span class="badge" style="background:#f0ad4e">MEDIUM</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Non-standard SUID/SGID binary: /usr/sbin/mount.nfs</h3>
+      <p class="detail"><b>Detail:</b> /usr/sbin/mount.nfs</p>
+      <p><b>Why it matters:</b> Not a common system binary. Review why it is SUID/SGID and whether it can run attacker input.</p>
+      <p><b>Mitigation:</b> Verify the owning package; remove the bit if unneeded: chmod u-s /usr/sbin/mount.nfs</p>
+    </div><div class="card" style="border-left:6px solid #6c757d">
+      <span class="badge" style="background:#6c757d">INFO</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Standard SUID/SGID binary: polkit-agent-helper-1</h3>
+      <p class="detail"><b>Detail:</b> expected system binary</p>
+      <p><b>Why it matters:</b> Expected on most systems; not a finding by itself.</p>
+      <p><b>Mitigation:</b> No action needed unless your baseline forbids it.</p>
+    </div><div class="card" style="border-left:6px solid #6c757d">
+      <span class="badge" style="background:#6c757d">INFO</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Standard SUID/SGID binary: chrome-sandbox</h3>
+      <p class="detail"><b>Detail:</b> expected system binary</p>
+      <p><b>Why it matters:</b> Expected on most systems; not a finding by itself.</p>
+      <p><b>Mitigation:</b> No action needed unless your baseline forbids it.</p>
+    </div><div class="card" style="border-left:6px solid #6c757d">
+      <span class="badge" style="background:#6c757d">INFO</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Standard SUID/SGID binary: dbus-daemon-launch-helper</h3>
+      <p class="detail"><b>Detail:</b> expected system binary</p>
+      <p><b>Why it matters:</b> Expected on most systems; not a finding by itself.</p>
+      <p><b>Mitigation:</b> No action needed unless your baseline forbids it.</p>
+    </div><div class="card" style="border-left:6px solid #6c757d">
+      <span class="badge" style="background:#6c757d">INFO</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Standard SUID/SGID binary: ssh-keysign</h3>
+      <p class="detail"><b>Detail:</b> expected system binary</p>
+      <p><b>Why it matters:</b> Expected on most systems; not a finding by itself.</p>
+      <p><b>Mitigation:</b> No action needed unless your baseline forbids it.</p>
+    </div><div class="card" style="border-left:6px solid #6c757d">
+      <span class="badge" style="background:#6c757d">INFO</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Standard SUID/SGID binary: mount</h3>
+      <p class="detail"><b>Detail:</b> expected system binary</p>
+      <p><b>Why it matters:</b> Expected on most systems; not a finding by itself.</p>
+      <p><b>Mitigation:</b> No action needed unless your baseline forbids it.</p>
+    </div><div class="card" style="border-left:6px solid #6c757d">
+      <span class="badge" style="background:#6c757d">INFO</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Standard SUID/SGID binary: fusermount3</h3>
+      <p class="detail"><b>Detail:</b> expected system binary</p>
+      <p><b>Why it matters:</b> Expected on most systems; not a finding by itself.</p>
+      <p><b>Mitigation:</b> No action needed unless your baseline forbids it.</p>
+    </div><div class="card" style="border-left:6px solid #6c757d">
+      <span class="badge" style="background:#6c757d">INFO</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Standard SUID/SGID binary: su</h3>
+      <p class="detail"><b>Detail:</b> expected system binary</p>
+      <p><b>Why it matters:</b> Expected on most systems; not a finding by itself.</p>
+      <p><b>Mitigation:</b> No action needed unless your baseline forbids it.</p>
+    </div><div class="card" style="border-left:6px solid #6c757d">
+      <span class="badge" style="background:#6c757d">INFO</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Standard SUID/SGID binary: chfn</h3>
+      <p class="detail"><b>Detail:</b> expected system binary</p>
+      <p><b>Why it matters:</b> Expected on most systems; not a finding by itself.</p>
+      <p><b>Mitigation:</b> No action needed unless your baseline forbids it.</p>
+    </div><div class="card" style="border-left:6px solid #6c757d">
+      <span class="badge" style="background:#6c757d">INFO</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Standard SUID/SGID binary: sudo</h3>
+      <p class="detail"><b>Detail:</b> expected system binary</p>
+      <p><b>Why it matters:</b> Expected on most systems; not a finding by itself.</p>
+      <p><b>Mitigation:</b> No action needed unless your baseline forbids it.</p>
+    </div><div class="card" style="border-left:6px solid #6c757d">
+      <span class="badge" style="background:#6c757d">INFO</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Standard SUID/SGID binary: gpasswd</h3>
+      <p class="detail"><b>Detail:</b> expected system binary</p>
+      <p><b>Why it matters:</b> Expected on most systems; not a finding by itself.</p>
+      <p><b>Mitigation:</b> No action needed unless your baseline forbids it.</p>
+    </div><div class="card" style="border-left:6px solid #6c757d">
+      <span class="badge" style="background:#6c757d">INFO</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Standard SUID/SGID binary: pkexec</h3>
+      <p class="detail"><b>Detail:</b> expected system binary</p>
+      <p><b>Why it matters:</b> Expected on most systems; not a finding by itself.</p>
+      <p><b>Mitigation:</b> No action needed unless your baseline forbids it.</p>
+    </div><div class="card" style="border-left:6px solid #6c757d">
+      <span class="badge" style="background:#6c757d">INFO</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Standard SUID/SGID binary: passwd</h3>
+      <p class="detail"><b>Detail:</b> expected system binary</p>
+      <p><b>Why it matters:</b> Expected on most systems; not a finding by itself.</p>
+      <p><b>Mitigation:</b> No action needed unless your baseline forbids it.</p>
+    </div><div class="card" style="border-left:6px solid #6c757d">
+      <span class="badge" style="background:#6c757d">INFO</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Standard SUID/SGID binary: chsh</h3>
+      <p class="detail"><b>Detail:</b> expected system binary</p>
+      <p><b>Why it matters:</b> Expected on most systems; not a finding by itself.</p>
+      <p><b>Mitigation:</b> No action needed unless your baseline forbids it.</p>
+    </div><div class="card" style="border-left:6px solid #6c757d">
+      <span class="badge" style="background:#6c757d">INFO</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Standard SUID/SGID binary: newgrp</h3>
+      <p class="detail"><b>Detail:</b> expected system binary</p>
+      <p><b>Why it matters:</b> Expected on most systems; not a finding by itself.</p>
+      <p><b>Mitigation:</b> No action needed unless your baseline forbids it.</p>
+    </div><div class="card" style="border-left:6px solid #6c757d">
+      <span class="badge" style="background:#6c757d">INFO</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Standard SUID/SGID binary: umount</h3>
+      <p class="detail"><b>Detail:</b> expected system binary</p>
+      <p><b>Why it matters:</b> Expected on most systems; not a finding by itself.</p>
+      <p><b>Mitigation:</b> No action needed unless your baseline forbids it.</p>
+    </div><div class="card" style="border-left:6px solid #6c757d">
+      <span class="badge" style="background:#6c757d">INFO</span><span class="cat">SUID/SGID Binaries</span>
+      <h3>Standard SUID/SGID binary: unix_chkpwd</h3>
+      <p class="detail"><b>Detail:</b> expected system binary</p>
+      <p><b>Why it matters:</b> Expected on most systems; not a finding by itself.</p>
+      <p><b>Mitigation:</b> No action needed unless your baseline forbids it.</p>
+    </div><div class="card" style="border-left:6px solid #6c757d">
+      <span class="badge" style="background:#6c757d">INFO</span><span class="cat">Weak Permissions</span>
+      <h3>No weak permissions detected</h3>
+      <p class="detail"><b>Detail:</b> Sensitive files, PATH dirs and scanned locations looked correctly restricted.</p>
+      
+      
+    </div><div class="card" style="border-left:6px solid #6c757d">
+      <span class="badge" style="background:#6c757d">INFO</span><span class="cat">Cron Jobs</span>
+      <h3>No cron vulnerabilities detected</h3>
+      <p class="detail"><b>Detail:</b> System cron files and directories scanned without obvious issues.</p>
+      
+      
+    </div><div class="card" style="border-left:6px solid #6c757d">
+      <span class="badge" style="background:#6c757d">INFO</span><span class="cat">Kernel CVEs</span>
+      <h3>Detected kernel: 6.16.8+kali-amd64</h3>
+      <p class="detail"><b>Detail:</b> Parsed version: (6, 16, 8)</p>
+      <p><b>Why it matters:</b> Baseline information; matched against known CVEs.</p>
+      <p><b>Mitigation:</b> Keep the kernel updated with your distribution&#x27;s patches.</p>
+    </div><div class="card" style="border-left:6px solid #6c757d">
+      <span class="badge" style="background:#6c757d">INFO</span><span class="cat">Kernel CVEs</span>
+      <h3>No known kernel CVEs matched</h3>
+      <p class="detail"><b>Detail:</b> The running kernel is not in the bundled CVE database&#x27;s affected ranges.</p>
+      
+      <p><b>Mitigation:</b> Still keep the kernel patched; this list is a subset.</p>
+    </div>
+<p class="note">Generated by the Linux Privilege Escalation Automation Toolkit (detection only).
+Source: github.com/anjalicheriath003/linux-privesc-toolkit</p>
+</div></body></html>
